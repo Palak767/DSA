@@ -1,22 +1,25 @@
 class Solution {
 public:
-    int expandAroundCenter(string& s, int left, int right){
-        while(left >= 0 && right < s.size() && s[left] == s[right]){
-            left--;
-            right++;
+    bool isPal(int i, int j, string& s){
+        while(i < j){
+            if(s[i] != s[j]) return false;
+            i++;
+            j--;
         }
-        return right - left - 1;
+        return true;
     }
     string longestPalindrome(string s) {
-        if(s.empty()) return "";
-        int start = 0, maxLen = 0;
-        for(int i=0;i<s.size();i++){
-            int len1 = expandAroundCenter(s,i,i);
-            int len2 = expandAroundCenter(s,i,i+1);
-            int currLen = max(len1,len2);
-            if(currLen > maxLen){
-                maxLen = currLen;
-                start = i - (currLen - 1)/2;
+        int n = s.size();
+        int maxLen = 0, start = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                if(isPal(i,j,s)){
+                    int len = j - i + 1;
+                    if(len > maxLen){
+                        maxLen = len;
+                        start = i;
+                    }
+                }
             }
         }
         return s.substr(start,maxLen);
