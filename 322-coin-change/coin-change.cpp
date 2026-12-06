@@ -13,7 +13,7 @@ public:
     }
     int coinChange(vector<int>& coins, int amount) {
         int n = coins.size();
-        vector<vector<int>> dp(n+1,vector<int>(amount+1,-1));
+        vector<vector<int>> dp(n,vector<int>(amount+1,-1));
         int ans = solve(coins,amount,n-1,dp);
         return (ans>=1e9)?-1:ans;
     }
