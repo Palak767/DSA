@@ -1,22 +1,19 @@
 class Solution {
 public:
-    int solve(vector<int>& nums,int i,vector<int>& dp){
-        int ans = 1;
-        if(dp[i] != -1) return dp[i];
-        for(int j=i+1;j<nums.size();j++){
-            if(nums[i] < nums[j]){
-                ans = max(ans,1+solve(nums,j,dp));
-            }
+    int solve(vector<int>& nums,int i,int prevIdx,vector<vector<int>>& dp){
+        int n = nums.size();
+        if(i == n) return 0;
+        if(dp[i][prevIdx+1] != -1) return dp[i][prevIdx+1];
+        int skip = solve(nums,i+1,prevIdx,dp);
+        int take = 0;
+        if(prevIdx == -1 || nums[i] > nums[prevIdx]){
+            take = 1 + solve(nums,i+1,i,dp);
         }
-        return dp[i] = ans;
+        return dp[i][prevIdx+1] = max(take,skip);
     }
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
-        vector<int> dp(n,-1);
-        int ans = 0;
-        for(int i=0;i<n;i++){
-            ans = max(ans,solve(nums,i,dp));
-        }
-        return ans;
+        vector<vector<int>> dp(n,vector<int>(n+1,-1));
+        return solve(nums,0,-1,dp);
     }
 };
