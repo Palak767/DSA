@@ -10,22 +10,17 @@
  */
 class Solution {
 public:
-    bool isPalindrome(ListNode* head) {
-        ListNode* temp = head;
-        ListNode* rev = NULL;
-        while(temp != NULL){
-            ListNode* node = new ListNode(temp->val);
-            node->next = rev;
-            rev = node;
-            temp = temp->next;
-        }
-        ListNode* p1 = head;
-        ListNode* p2 = rev;
-        while(p1 != NULL && p2 != NULL){
-            if(p1->val != p2->val) return false;
-            p1 = p1->next;
-            p2 = p2->next;
-        }
+    ListNode* left;
+    bool check(ListNode* right){
+        if(right == NULL) return true;
+        bool res = check(right->next);
+        if(res == false) return false;
+        if(left->val != right->val) return false;
+        left = left->next;
         return true;
+    }
+    bool isPalindrome(ListNode* head) {
+        left = head;
+        return check(head);
     }
 };
